@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getPostBySlug } from "@/lib/posts";
+import { MarkdownContent } from "@/components/MarkdownContent";
 
 export default async function PostPage({
   params,
@@ -8,7 +9,7 @@ export default async function PostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
 
   if (!post) {
     redirect("/");
@@ -42,13 +43,7 @@ export default async function PostPage({
           </div>
         </header>
 
-        <div className="prose prose-lg max-w-none">
-          {post.content.split("\n\n").map((paragraph, index) => (
-            <p key={index} className="leading-relaxed text-gray-800 mb-6">
-              {paragraph}
-            </p>
-          ))}
-        </div>
+        <MarkdownContent>{post.content}</MarkdownContent>
       </article>
     </div>
   );

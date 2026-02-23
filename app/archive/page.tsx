@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { posts } from "@/lib/posts";
+import { getPosts } from "@/lib/posts";
 
-export default function Archive() {
+export default async function Archive() {
+  const posts = await getPosts();
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">
       <h1 className="text-3xl mb-12">Archive</h1>

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { getLatestPosts } from "@/lib/posts";
 
-export default function Home() {
-  const latestPosts = getLatestPosts(3);
+export default async function Home() {
+  const latestPosts = await getLatestPosts(3);
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">

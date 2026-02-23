@@ -48,6 +48,16 @@ export function Header() {
             >
               Contact
             </Link>
+            <Link
+              href="/admin"
+              className={`text-sm tracking-wide transition-opacity ${
+                pathname?.startsWith("/admin")
+                  ? "opacity-100"
+                  : "opacity-50 hover:opacity-100"
+              }`}
+            >
+              Admin
+            </Link>
           </div>
         </nav>
       </div>
