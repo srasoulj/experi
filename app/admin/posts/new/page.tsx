@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createPost } from "../../actions";
+import { MarkdownHelper } from "@/components/MarkdownHelper";
 
 export default function NewPostPage() {
   const today = new Date().toISOString().slice(0, 10);
@@ -67,6 +68,7 @@ export default function NewPostPage() {
           <label htmlFor="content" className="block text-sm font-medium mb-2">
             Content (Markdown)
           </label>
+          <MarkdownHelper />
           <textarea
             id="content"
             name="content"

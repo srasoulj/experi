@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getPosts } from "@/lib/posts";
 import { updatePost } from "../../../actions";
+import { MarkdownHelper } from "@/components/MarkdownHelper";
 
 export default async function EditPostPage({
   params,
@@ -81,6 +82,7 @@ export default async function EditPostPage({
           <label htmlFor="content" className="block text-sm font-medium mb-2">
             Content (Markdown)
           </label>
+          <MarkdownHelper />
           <textarea
             id="content"
             name="content"

@@ -9,47 +9,11 @@ interface MarkdownContentProps {
 }
 
 export function MarkdownContent({ children, className = "" }: MarkdownContentProps) {
+  const content = typeof children === "string" ? children : String(children ?? "");
   return (
-    <div className={`prose prose-lg max-w-none ${className}`}>
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        components={{
-          h1: ({ children }) => (
-            <h1 className="text-3xl mb-8">{children}</h1>
-          ),
-          h2: ({ children }) => (
-            <h2 className="text-xl mt-8 mb-4">{children}</h2>
-          ),
-          h3: ({ children }) => (
-            <h3 className="text-lg mt-6 mb-3">{children}</h3>
-          ),
-          p: ({ children }) => (
-            <p className="leading-relaxed text-gray-800 mb-6">{children}</p>
-          ),
-          a: ({ href, children }) => (
-            <a
-              href={href}
-              className="text-black hover:opacity-60 transition-opacity underline"
-              target={href?.startsWith("http") ? "_blank" : undefined}
-              rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
-            >
-              {children}
-            </a>
-          ),
-          ul: ({ children }) => (
-            <ul className="list-disc list-inside mb-6 space-y-2 text-gray-800">
-              {children}
-            </ul>
-          ),
-          ol: ({ children }) => (
-            <ol className="list-decimal list-inside mb-6 space-y-2 text-gray-800">
-              {children}
-            </ol>
-          ),
-          hr: () => <hr className="my-8 border-gray-200" />,
-        }}
-      >
-        {children}
+    <div className={`prose prose-lg max-w-none prose-headings:font-normal prose-p:text-gray-800 prose-p:leading-relaxed prose-p:mb-6 prose-a:text-black prose-a:underline prose-a:no-underline hover:prose-a:opacity-60 prose-strong:font-semibold prose-code:bg-gray-100 prose-code:px-1 prose-code:rounded prose-code:before:content-none prose-code:after:content-none prose-pre:bg-gray-100 prose-pre:border prose-pre:border-gray-200 ${className}`}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+        {content}
       </ReactMarkdown>
     </div>
   );

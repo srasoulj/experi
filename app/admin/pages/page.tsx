@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getPageContent } from "@/lib/pages";
 import { updatePage } from "../actions";
+import { MarkdownHelper } from "@/components/MarkdownHelper";
 import type { PageSlug } from "@/lib/pages";
 
 const PAGE_LABELS: Record<PageSlug, string> = {
@@ -30,6 +31,7 @@ export default async function AdminPagesPage() {
         {pages.map((page) => (
           <section key={page.slug} className="border-b border-gray-200 pb-12">
             <h2 className="text-xl mb-4">{PAGE_LABELS[page.slug]}</h2>
+            <MarkdownHelper />
             <form action={updatePage.bind(null, page.slug)} className="space-y-4">
               <textarea
                 name="content"
